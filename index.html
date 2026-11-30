@@ -209,6 +209,7 @@ textarea{min-height:76px}
   --u-d365-fg:#1D4FBF;    --u-d365-bg:#E3EBFC;
   --u-long-fg:#0F6B3E;    --u-long-bg:#DAF1E5;
   --u-none-fg:#434D66;    --u-none-bg:#E9ECF3;
+  --u-cx-fg:#FFFFFF;      --u-cx-bg:#B42318;   --cx-row:#FEF3F2;
   --bar:#5B87F0; --bar-on:#2457D6; --grid:#E4E8F0;
 }
 @media (prefers-color-scheme: dark){
@@ -219,6 +220,7 @@ textarea{min-height:76px}
     --u-d365-fg:#8FB0FF;    --u-d365-bg:#1F2D52;
     --u-long-fg:#4BC98A;    --u-long-bg:#12352A;
     --u-none-fg:#B0BAD2;    --u-none-bg:#232C44;
+    --u-cx-fg:#FFFFFF;      --u-cx-bg:#C1352A;   --cx-row:#2A1517;
     --bar:#5B87F0; --bar-on:#9DB8FF; --grid:#28324C;
   }
 }
@@ -229,6 +231,7 @@ textarea{min-height:76px}
   --u-d365-fg:#8FB0FF;    --u-d365-bg:#1F2D52;
   --u-long-fg:#4BC98A;    --u-long-bg:#12352A;
   --u-none-fg:#B0BAD2;    --u-none-bg:#232C44;
+  --u-cx-fg:#FFFFFF;      --u-cx-bg:#C1352A;   --cx-row:#2A1517;
   --bar:#5B87F0; --bar-on:#9DB8FF; --grid:#28324C;
 }
 input[type=number],input[type=tel],input.num{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 12px;min-height:44px;font-variant-numeric:tabular-nums}
@@ -249,6 +252,8 @@ select.f{appearance:auto}
 .b-d365{color:var(--u-d365-fg);background:var(--u-d365-bg)}
 .b-long{color:var(--u-long-fg);background:var(--u-long-bg)}
 .b-none,.b-closed{color:var(--u-none-fg);background:var(--u-none-bg)}
+/* cancelled contract: solid red pill so it stands out from the soft-red "expired" */
+.b-cancelled{color:var(--u-cx-fg);background:var(--u-cx-bg)}
 
 
 /* ---- overview: urgency tiles ---- */
@@ -280,7 +285,7 @@ select.f{appearance:auto}
 .mixleg button:hover{background:var(--surface-2);color:var(--ink)}
 .mixleg i{width:10px;height:10px;border-radius:3px;background:var(--mc);flex:none}
 .mixleg b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.m-expired{--mc:var(--u-expired-fg)}.m-d30{--mc:var(--u-d30-fg)}.m-d90{--mc:var(--u-d90-fg)}.m-d365{--mc:var(--u-d365-fg)}.m-long{--mc:var(--u-long-fg)}.m-other{--mc:var(--ink-3)}
+.m-expired{--mc:var(--u-expired-fg)}.m-d30{--mc:var(--u-d30-fg)}.m-d90{--mc:var(--u-d90-fg)}.m-d365{--mc:var(--u-d365-fg)}.m-long{--mc:var(--u-long-fg)}.m-other{--mc:var(--ink-3)}.m-cancelled{--mc:var(--u-cx-bg)}
 
 .cols2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .cols2>.col-a,.cols2>.col-b{min-width:0}
@@ -344,6 +349,14 @@ select.f{appearance:auto}
 .crow:not(.chead):hover{background:var(--surface-2)}
 .crow.r-expired{box-shadow:inset 3px 0 0 var(--u-expired-fg)}
 .crow.r-d30{box-shadow:inset 3px 0 0 var(--u-d30-fg)}
+.crow.r-cancelled,.crow.r-cancelled:not(.chead):hover{background:var(--cx-row);box-shadow:inset 4px 0 0 var(--u-cx-bg)}
+.crow.r-cancelled .c-main .link{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--u-cx-bg)}
+.crow.r-cancelled .c-sup,.crow.r-cancelled .c-per,.crow.r-cancelled .c-amt,.crow.r-cancelled .c-rem{color:var(--ink-3)}
+.cancelbar{display:flex;gap:12px;align-items:flex-start;margin:-6px 0 22px;padding:12px 14px;border-radius:12px;background:var(--cx-row);border:1px solid var(--u-cx-bg);color:var(--ink)}
+.cancelbar svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--u-cx-bg)}
+.cancelbar div div{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.cancelhint{color:var(--u-cx-bg);font-weight:600}
+.cancelhint[hidden]{display:none}
 .chead{background:var(--surface-2);border-top:0;font-size:12.5px;font-weight:600;color:var(--ink-2);min-height:0;padding:11px 18px}
 .crow .sub{font-size:13px;color:var(--ink-3);overflow-wrap:anywhere}
 .crow .sub-sup{display:none}
@@ -561,10 +574,10 @@ input:disabled{opacity:.7;cursor:not-allowed}
   var PAGE = 12;
   var BUCKET = {
     expired: 'หมดอายุแล้ว', d30: 'ด่วน ≤ 30 วัน', d90: 'ใกล้หมด 31–90', d365: '91–365 วัน',
-    long: 'มากกว่า 365 วัน', none: 'ไม่มีวันหมด', closed: 'ปิดสัญญาแล้ว'
+    long: 'มากกว่า 365 วัน', none: 'ไม่มีวันหมด', closed: 'ปิดสัญญาแล้ว', cancelled: 'ยกเลิกสัญญา'
   };
   var CHIPS = [['all', 'ทั้งหมด'], ['expired', 'หมดอายุแล้ว'], ['d30', '≤ 30 วัน'], ['d90', '31–90 วัน'],
-    ['d365', '91–365 วัน'], ['long', '> 365 วัน'], ['other', 'ปิดแล้ว / ไม่มีวันหมด']];
+    ['d365', '91–365 วัน'], ['long', '> 365 วัน'], ['other', 'ปิดแล้ว / ไม่มีวันหมด'], ['cancelled', 'ยกเลิกสัญญา']];
 
   var I = function (d, w) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var ICON = {
@@ -671,7 +684,10 @@ input:disabled{opacity:.7;cursor:not-allowed}
   }
 
   /* ---------- contract logic ---------- */
+  // finished contracts (closed or cancelled) are not counted as upcoming and get no reminders
+  function isDone(c) { return c.status === 'Ended' || c.status === 'Cancelled'; }
   function bucketOf(c) {
+    if (c.status === 'Cancelled') return 'cancelled';
     if (c.status === 'Ended') return 'closed';
     if (!c.end) return 'none';
     var d = daysLeft(c.end);
@@ -685,6 +701,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
   function remainText(c) {
     var b = bucketOf(c);
     if (b === 'closed') return 'ปิดแล้ว';
+    if (b === 'cancelled') return 'ยกเลิกแล้ว';
     if (b === 'none') return '—';
     var d = daysLeft(c.end);
     if (d < 0) return -d > 365 ? 'เกิน ' + Math.floor(-d / 365) + ' ปี' : 'เกิน ' + (-d) + ' วัน';
@@ -693,6 +710,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
   function whenText(c) {
     var b = bucketOf(c), d = daysLeft(c.end);
     if (b === 'closed') return 'ปิดสัญญาแล้ว';
+    if (b === 'cancelled') return 'ยกเลิกสัญญา';
     if (b === 'none' || d === null) return 'ไม่มีวันหมด';
     if (d < 0) return 'เกินกำหนด ' + (-d) + ' วัน';
     return d === 0 ? 'หมดวันนี้' : 'อีก ' + d + ' วัน';
@@ -701,7 +719,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
   function sortKey(c) {
     var b = bucketOf(c), d = daysLeft(c.end);
     if (b === 'expired') return -1000000 - d;
-    if (b === 'closed' || b === 'none') return 1000000;
+    if (b === 'closed' || b === 'none' || b === 'cancelled') return 1000000;
     return d;
   }
   function byUrgency(a, b) { return sortKey(a) - sortKey(b) || String(a.title).localeCompare(String(b.title), 'th'); }
@@ -919,7 +937,8 @@ input:disabled{opacity:.7;cursor:not-allowed}
       ['expired', 'หมดอายุแล้ว', '#F97066'],
       ['d30', 'ด่วน ≤ 30 วัน', '#FB923C'],
       ['d90', 'ใกล้หมด 31–90 วัน', '#FDB022'],
-      ['other', 'ปิดแล้ว / ไม่มีวันหมด', '#98A2B3']
+      ['other', 'ปิดแล้ว / ไม่มีวันหมด', '#98A2B3'],
+      ['cancelled', 'ยกเลิกสัญญา', '#B42318']
     ];
     q.innerHTML = '<div class="quick-h">มุมมองด่วน</div>' + items.map(function (it) {
       var n = contracts.filter(function (c) { return inFilter(c, it[0]); }).length;
@@ -1011,7 +1030,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
   /* ---------- overview ---------- */
   function actionButtons(c) {
     var has = !!String(c.docPath || '').trim();
-    var closed = c.status === 'Ended';
+    var closed = isDone(c);
     return '<button type="button" class="btn sm" data-action="renew" data-id="' + esc(c.id) + '"' + (closed ? '' : ' style="border-color:var(--accent);color:var(--accent)"') + '>' + (closed ? 'เปิดใหม่' : 'ต่อสัญญา') + '</button>' +
       '<button type="button" class="icon-btn" data-action="edit" data-id="' + esc(c.id) + '" aria-label="แก้ไข ' + esc(c.title) + '" title="แก้ไข">' + ICON.edit + '</button>' +
       '<button type="button" class="icon-btn" data-action="doc" data-id="' + esc(c.id) + '"' + (has ? '' : ' disabled') + ' aria-label="' + (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร ' : 'คัดลอกที่อยู่เอกสาร ') + esc(c.title) + '" title="' + (has ? (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร' : 'คัดลอกที่อยู่เอกสาร') : 'ยังไม่มีที่อยู่เอกสาร') + '">' + (isUrl(c.docPath) ? ICON.open : ICON.copy) + '</button>';
@@ -1023,7 +1042,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     contracts.forEach(function (c) {
       var b = bucketOf(c);
       if (t[b]) { t[b].n++; t[b].v += num(c.amount); }
-      if (b !== 'expired' && b !== 'closed') activeValue += num(c.amount);
+      if (b !== 'expired' && b !== 'closed' && b !== 'cancelled') activeValue += num(c.amount);
     });
     var head = '<div class="page-head"><div><h1>ภาพรวมสัญญา MA</h1><p class="sub">ข้อมูล ณ ' + fmtLong(ymd(today())) + ' · ' + contracts.length + ' รายการ · มูลค่ารวมที่ยังมีผล ' + money(activeValue) + '</p></div>' +
       '<button type="button" class="btn primary" data-action="add">' + ICON.plus + 'เพิ่มสัญญา</button></div>';
@@ -1044,6 +1063,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var mixItems = TILES.map(function (x) { return [x[0], x[1].replace('ด่วน ภายใน 30 วัน', 'ด่วน ≤ 30 วัน'), t[x[0]].n]; });
     var otherN = contracts.filter(function (c) { return inFilter(c, 'other'); }).length;
     mixItems.push(['other', 'ปิดแล้ว / ไม่มีวันหมด', otherN]);
+    mixItems.push(['cancelled', 'ยกเลิกสัญญา', contracts.filter(function (c) { return c.status === 'Cancelled'; }).length]);
     var mix = '<section class="card mix" aria-labelledby="mix-h"><div class="mix-h"><h2 id="mix-h">สัดส่วนสัญญาทั้งหมด</h2><p>' + contracts.length + ' รายการ · กดที่หัวข้อเพื่อดูรายการ</p></div>' +
       '<div class="mixbar" aria-hidden="true">' + mixItems.filter(function (m) { return m[2] > 0; }).map(function (m) {
         return '<i class="m-' + m[0] + '" style="flex:' + m[2] + ' 1 0" title="' + esc(m[1]) + ' ' + m[2] + ' รายการ"></i>';
@@ -1054,7 +1074,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
 
     // priority list: expired within a year, or due within 90 days
     var pri = contracts.filter(function (c) {
-      if (c.status === 'Ended' || !c.end) return false;
+      if (isDone(c) || !c.end) return false;
       var d = daysLeft(c.end);
       return d !== null && d >= -365 && d <= 90;
     }).sort(byUrgency);
@@ -1079,7 +1099,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var outside = 0;
     contracts.forEach(function (c) {
       var b = bucketOf(c);
-      if (b === 'expired' || b === 'closed' || b === 'none') return;
+      if (b === 'expired' || b === 'closed' || b === 'cancelled' || b === 'none') return;
       var d = parseYmd(c.end); if (!d) return;
       var hit = null;
       months.forEach(function (mm) { if (mm.y === d.getFullYear() && mm.m === d.getMonth()) hit = mm; });
@@ -1291,8 +1311,10 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var hist = historyOf(c.id);
     var reviewed = c.reviewBy ? esc(c.reviewBy) + (c.reviewAt ? ' · ' + esc(fmtLong(c.reviewAt)) : '') : '<span class="muted">ยังไม่เคยบันทึก</span>';
     var docRow = c.docPath ? (isUrl(c.docPath) ? '<a class="link" href="' + esc(c.docPath) + '" target="_blank" rel="noopener">เปิดไฟล์ / ลิงก์เอกสาร</a>' : esc(c.docPath)) : '<span class="muted">ยังไม่มี</span>';
-    openModal('<h2 id="mT">' + esc(c.title) + '</h2>' +
-      '<p style="margin:-8px 0 14px"><span class="ub b-' + b + '">' + esc(BUCKET[b]) + '</span> <span class="muted" style="margin-left:6px">' + esc(whenText(c)) + '</span></p>' +
+    var cancelBar = b === 'cancelled'
+      ? '<div class="cancelbar" role="status">' + ICON.xc + '<div><b>สัญญานี้ถูกยกเลิกแล้ว</b><div>ไม่นับเป็นสัญญาใกล้หมด และไม่ส่งอีเมลเตือน · ดูเหตุผลและวันที่ยกเลิกในหมายเหตุ</div></div></div>' : '';
+    openModal('<h2 id="mT">' + esc(c.title) + '</h2>' + cancelBar +
+      '<p style="margin:-8px 0 14px"><span class="ub b-' + b + '">' + esc(BUCKET[b]) + '</span> <span class="muted" style="margin-left:6px">' + esc(b === 'cancelled' ? (c.end ? 'ครบกำหนดเดิม ' + fmtLong(c.end) : '') : whenText(c)) + '</span></p>' +
       '<dl class="dl">' +
         dlRow('สัญญา / กลุ่ม', esc(c.groupName || '—') + (c.auto === 'yes' ? '<span class="autochip">ต่ออัตโนมัติ</span>' : '')) +
         dlRow('ผู้ให้บริการ', esc(c.supplier || '—')) +
@@ -1314,7 +1336,8 @@ input:disabled{opacity:.7;cursor:not-allowed}
       }).join('') + '</ul>' : '<p class="hint" style="margin-top:6px">ยังไม่มีประวัติ — จะเก็บไว้ที่นี่ทุกครั้งที่กด “ต่อสัญญา”</p>') +
       '<div class="row-actions"><button type="button" class="btn" data-action="close-modal">ปิด</button>' +
         '<button type="button" class="btn" data-action="edit" data-id="' + esc(c.id) + '">' + ICON.edit + 'แก้ไข</button>' +
-        '<button type="button" class="btn primary" data-action="renew" data-id="' + esc(c.id) + '" data-first>' + (c.status === 'Ended' ? 'เปิดใหม่' : 'ต่อสัญญา') + '</button></div>', 'mid');
+        (c.status === 'Cancelled' ? '' : '<button type="button" class="btn ghost-danger" data-action="cancel-contract" data-id="' + esc(c.id) + '">ยกเลิกสัญญา</button>') +
+        '<button type="button" class="btn primary" data-action="renew" data-id="' + esc(c.id) + '" data-first>' + (isDone(c) ? 'เปิดใหม่' : 'ต่อสัญญา') + '</button></div>', 'mid');
   }
 
   function optionsFor(field) {
@@ -1327,6 +1350,8 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var x = c || { title: '', groupName: '', supplier: '', serial: '', refNo: '', start: ymd(today()), end: '', qty: '1', unit: '', amount: '', status: 'Active', noExpiry: '', auto: '', docPath: '', note: '' };
     if (!c) x.end = addYear(x.start);
     pdf = newPdf(c ? 'edit' : 'add');
+    var left = (c && c.status !== 'Cancelled' ? '<button type="button" class="btn ghost-danger" data-action="cancel-contract" data-id="' + esc(c.id) + '">ยกเลิกสัญญา</button>' : '') +
+      (c && isAdmin() ? '<button type="button" class="btn ghost-danger" data-action="del" data-id="' + esc(c.id) + '">ลบสัญญา</button>' : '');
     openModal('<h2 id="mT">' + (c ? 'แก้ไขสัญญา' : 'เพิ่มสัญญา') + '</h2>' +
       '<form id="contractForm" data-id="' + esc(c ? c.id : '') + '" novalidate>' +
         pdfBoxHTML() +
@@ -1350,14 +1375,15 @@ input:disabled{opacity:.7;cursor:not-allowed}
           '<div class="field"><label for="f-amount">มูลค่ารวม (฿)</label><input type="text" inputmode="decimal" class="num" id="f-amount" value="' + esc(x.amount) + '"><div class="hint">คำนวณจากจำนวน × ราคา แก้เองได้</div></div>' +
         '</div>' +
         '<div class="two">' +
-          '<div class="field"><label for="f-status">สถานะ</label><select class="f" id="f-status"><option value="Active"' + (x.status === 'Ended' ? '' : ' selected') + '>ใช้งานอยู่</option><option value="Ended"' + (x.status === 'Ended' ? ' selected' : '') + '>ปิดสัญญาแล้ว</option></select></div>' +
+          '<div class="field"><label for="f-status">สถานะ</label><select class="f" id="f-status"><option value="Active"' + (x.status === 'Ended' || x.status === 'Cancelled' ? '' : ' selected') + '>ใช้งานอยู่</option><option value="Ended"' + (x.status === 'Ended' ? ' selected' : '') + '>ปิดสัญญาแล้ว</option><option value="Cancelled"' + (x.status === 'Cancelled' ? ' selected' : '') + '>ยกเลิกสัญญา</option></select>' +
+            '<div class="hint cancelhint" id="f-statushint"' + (x.status === 'Cancelled' ? '' : ' hidden') + '>ไม่นับเป็นสัญญาใกล้หมด และไม่ส่งอีเมลเตือน · บอกเหตุผลและวันที่ยกเลิกไว้ในหมายเหตุ</div></div>' +
           '<div class="field"><span class="lbl">ต่ออัตโนมัติ</span><label class="check" style="min-height:40px"><input type="checkbox" id="f-auto"' + (x.auto === 'yes' ? ' checked' : '') + '><span>ผู้ให้บริการต่อให้เองทุกปี</span></label></div>' +
         '</div>' +
         '<div class="field"><label for="f-doc">ที่อยู่เอกสารสัญญา</label><input type="text" id="f-doc" value="' + esc(x.docPath) + '" maxlength="500" placeholder="วางพาธไฟล์ในเครื่อง หรือลิงก์ Google Drive"></div>' +
         '<div class="field"><label for="f-note">หมายเหตุ</label><textarea id="f-note" rows="3" maxlength="1500">' + esc(x.note) + '</textarea></div>' +
         '<div class="err" id="f-err" role="alert"></div>' +
-        '<div class="actions' + (c && isAdmin() ? ' spread' : '') + '" style="' + (c && isAdmin() ? 'justify-content:space-between' : '') + '">' +
-          (c && isAdmin() ? '<button type="button" class="btn ghost-danger" data-action="del" data-id="' + esc(c.id) + '">ลบสัญญา</button>' : '') +
+        '<div class="actions' + (left ? ' spread' : '') + '" style="' + (left ? 'justify-content:space-between' : '') + '">' +
+          (left ? '<span style="display:flex;gap:8px;flex-wrap:wrap">' + left + '</span>' : '') +
           '<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-action="close-modal">ยกเลิก</button><button type="submit" class="btn primary" id="saveBtn">บันทึก</button></span></div>' +
       '</form>', 'mid');
   }
@@ -1389,6 +1415,43 @@ input:disabled{opacity:.7;cursor:not-allowed}
     if (ok) closeModal(); else { btn.disabled = false; btn.textContent = btnText; }
   }
 
+  /* ---------- cancel a contract (keeps the record, marks it red) ---------- */
+  function openCancelModal(c) {
+    openModal('<h2 id="mT">ยกเลิกสัญญา</h2>' +
+      '<p style="margin:-8px 0 12px;font-weight:600;overflow-wrap:anywhere">' + esc(c.title) + '</p>' +
+      '<div class="infobox"><b>เมื่อกดยืนยัน</b><ul>' +
+        '<li>รายการนี้ขึ้นป้ายสีแดง “ยกเลิกสัญญา” และแถวถูกไฮไลต์ในตาราง</li>' +
+        '<li>ไม่นับเป็นสัญญาใกล้หมด และไม่ส่งอีเมลเตือนอีก</li>' +
+        '<li>ข้อมูลและประวัติการต่อสัญญายังอยู่ครบ เปลี่ยนใจกดปุ่ม “เปิดใหม่” ได้ภายหลัง</li></ul></div>' +
+      '<form id="cancelForm" data-id="' + esc(c.id) + '" novalidate>' +
+        '<div class="field"><label for="cx-date">วันที่ยกเลิก</label><input type="date" id="cx-date" data-first value="' + esc(ymd(today())) + '"></div>' +
+        '<div class="field"><label for="cx-reason">เหตุผล <span class="opt">(ไม่บังคับ)</span></label><textarea id="cx-reason" rows="3" maxlength="300" placeholder="เช่น เลิกใช้บริการ / เปลี่ยนผู้ให้บริการ / ซื้อรายการใหม่แทน"></textarea>' +
+          '<div class="hint">ระบบจะบันทึกวันที่และเหตุผลต่อท้ายช่อง “หมายเหตุ” ของรายการนี้</div></div>' +
+        '<div class="err" id="cx-err" role="alert"></div>' +
+        '<div class="actions"><button type="button" class="btn" data-action="close-modal">กลับ</button><button type="submit" class="btn danger" id="saveBtn">ยืนยันยกเลิกสัญญา</button></div>' +
+      '</form>', 'mid');
+  }
+
+  async function submitCancel(form) {
+    var id = form.getAttribute('data-id');
+    var c = findContract(id);
+    var err = $('#cx-err');
+    err.textContent = '';
+    if (!c) { closeModal(); return; }
+    var date = $('#cx-date').value;
+    if (!date) { err.textContent = 'เลือกวันที่ยกเลิกก่อน'; $('#cx-date').focus(); return; }
+    var reason = $('#cx-reason').value.replace(/\s+/g, ' ').trim();
+    var line = 'ยกเลิกสัญญา ' + fmtLong(date) + (reason ? ' — ' + reason : '');
+    var note = c.note ? String(c.note).replace(/\s+$/, '') + '\n' + line : line;
+    if (note.length > 1500) { err.textContent = 'หมายเหตุเดิมยาวเกินไปที่จะเพิ่มบรรทัดยกเลิก — ย่อหมายเหตุในหน้า “แก้ไข” ก่อน หรือเลือกสถานะ “ยกเลิกสัญญา” ในหน้าแก้ไขแทน'; return; }
+    var btn = $('#saveBtn'); btn.disabled = true;
+    var ok = await safe(async function () {
+      var res = await api('patch', { id: id, fields: { status: 'Cancelled', note: note } });
+      upsertLocal(contracts, res.row);
+    }, 'ยกเลิกสัญญา "' + c.title + '" แล้ว');
+    if (ok) closeModal(); else btn.disabled = false;
+  }
+
   function openRenewModal(c) {
     var oldEnd = parseYmd(c.end);
     var start = oldEnd ? addDays(oldEnd, 1) : today();
@@ -1398,7 +1461,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var b = bucketOf(c);
     var lastPeriod = (c.start ? fmtLong(c.start) : '—') + ' – ' + (c.end ? fmtLong(c.end) : '—');
     pdf = newPdf('renew');
-    openModal('<h2 id="mT">' + (c.status === 'Ended' ? 'เปิดสัญญาใหม่ / ต่อสัญญา' : 'ต่อสัญญา') + '</h2>' +
+    openModal('<h2 id="mT">' + (isDone(c) ? 'เปิดสัญญาใหม่ / ต่อสัญญา' : 'ต่อสัญญา') + '</h2>' +
       '<p class="muted" style="margin:-8px 0 14px">ระบบเติมช่วงเวลาและราคาจากปีก่อนให้แล้ว แก้เฉพาะที่เปลี่ยน</p>' +
       '<div class="rn"><section class="rn-cur" aria-label="สัญญาปัจจุบัน"><h3>สัญญาปัจจุบัน</h3>' +
         '<p style="margin-bottom:8px"><span class="ub b-' + b + '">' + esc(whenText(c)) + '</span></p>' +
@@ -1890,9 +1953,10 @@ input:disabled{opacity:.7;cursor:not-allowed}
     else if (a === 'view') { if (c) openViewModal(c); }
     else if (a === 'edit') { if (c) openEditModal(c); }
     else if (a === 'renew') { if (c) openRenewModal(c); }
+    else if (a === 'cancel-contract') { if (c) openCancelModal(c); }
     else if (a === 'doc') { if (c) openDoc(c); }
     else if (a === 'del') {
-      if (c) openConfirm('ลบสัญญานี้?', '"' + c.title + '" และประวัติการต่อสัญญาของรายการนี้จะถูกลบถาวร (ถ้าแค่เลิกใช้ ให้เปลี่ยนสถานะเป็น “ปิดสัญญาแล้ว” แทน)', 'ลบสัญญา', async function () {
+      if (c) openConfirm('ลบสัญญานี้?', '"' + c.title + '" และประวัติการต่อสัญญาของรายการนี้จะถูกลบถาวร (ถ้าแค่เลิกใช้ ให้เปลี่ยนสถานะเป็น “ปิดสัญญาแล้ว” หรือ “ยกเลิกสัญญา” แทน จะได้ไม่เสียประวัติ)', 'ลบสัญญา', async function () {
         var ok = await safe(async function () {
           await api('remove', { id: id });
           contracts = contracts.filter(function (x) { return x.id !== id; });
@@ -1967,6 +2031,11 @@ input:disabled{opacity:.7;cursor:not-allowed}
     if (id === 'pdfFile') { pdfPick(e.target.files && e.target.files[0]); e.target.value = ''; return; }
     if (id === 'pdfAi') { pdf.ai = e.target.checked; return; }
     if (id === 'f-auto') { e.target.setAttribute('data-touched', '1'); e.target.classList.remove('ai-filled'); }
+    if (id === 'f-status') {
+      var sh = $('#f-statushint'); if (sh) sh.hidden = e.target.value !== 'Cancelled';
+      var nt = $('#f-note'); if (nt) nt.placeholder = e.target.value === 'Cancelled' ? 'เหตุผลและวันที่ยกเลิก เช่น ยกเลิกสัญญา 25 พ.ย. 2569 — เลิกใช้บริการ' : '';
+      return;
+    }
     if (e.target.name === 'st-provider') { settingsKeep = true; settingsProviderHints(); return; }
     if (id === 'f-noexp') {
       var endEl = $('#f-end');
@@ -1988,6 +2057,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     else if (id === 'pinForm') submitPin();
     else if (id === 'contractForm') submitContract(e.target);
     else if (id === 'renewForm') submitRenew(e.target);
+    else if (id === 'cancelForm') submitCancel(e.target);
     else if (id === 'settingsForm') saveSettings();
   });
 
