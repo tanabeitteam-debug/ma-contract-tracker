@@ -586,6 +586,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     out: I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
     copy: I('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
     open: I('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+    pdf: I('<path d="M7 2.5h6.8L18.5 7v12.7a1.8 1.8 0 0 1-1.8 1.8H7a1.8 1.8 0 0 1-1.8-1.8V4.3A1.8 1.8 0 0 1 7 2.5z"/><path d="M13.8 2.5V7h4.7"/><text x="11.6" y="18" text-anchor="middle" stroke="none" fill="currentColor" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6">PDF</text>', 1.6),
     right: I('<path d="M5 12h14M13 6l6 6-6 6"/>'),
     search: I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
     alert: I('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>', 1.8),
@@ -1033,7 +1034,7 @@ input:disabled{opacity:.7;cursor:not-allowed}
     var closed = isDone(c);
     return '<button type="button" class="btn sm" data-action="renew" data-id="' + esc(c.id) + '"' + (closed ? '' : ' style="border-color:var(--accent);color:var(--accent)"') + '>' + (closed ? 'เปิดใหม่' : 'ต่อสัญญา') + '</button>' +
       '<button type="button" class="icon-btn" data-action="edit" data-id="' + esc(c.id) + '" aria-label="แก้ไข ' + esc(c.title) + '" title="แก้ไข">' + ICON.edit + '</button>' +
-      '<button type="button" class="icon-btn" data-action="doc" data-id="' + esc(c.id) + '"' + (has ? '' : ' disabled') + ' aria-label="' + (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร ' : 'คัดลอกที่อยู่เอกสาร ') + esc(c.title) + '" title="' + (has ? (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร' : 'คัดลอกที่อยู่เอกสาร') : 'ยังไม่มีที่อยู่เอกสาร') + '">' + (isUrl(c.docPath) ? ICON.open : ICON.copy) + '</button>';
+      '<button type="button" class="icon-btn" data-action="doc" data-id="' + esc(c.id) + '"' + (has ? '' : ' disabled') + ' aria-label="' + (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร ' : 'คัดลอกที่อยู่เอกสาร ') + esc(c.title) + '" title="' + (has ? (isUrl(c.docPath) ? 'เปิดลิงก์เอกสาร' : 'คัดลอกที่อยู่เอกสาร') : 'ยังไม่มีที่อยู่เอกสาร') + '">' + (isUrl(c.docPath) ? ICON.pdf : ICON.copy) + '</button>';
   }
 
   function viewDashboard() {
